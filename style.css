@@ -1,0 +1,1061 @@
+/* Reset dasar agar jarak elemen konsisten di semua browser */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Container utama halaman login dengan efek background gradasi bergerak */
+#halaman-login {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    overflow: hidden;
+
+    /* Efek background putih gradasi animasi */
+    background: linear-gradient(-45deg, #ffffff, #f1f5f9, #e0f2fe, #eef2ff);
+    background-size: 400% 400%;
+    animation: gradientBergerak 12s ease infinite;
+}
+
+/* Efek cahaya lembut mengambang (orb 1) di pojok kiri atas */
+#halaman-login::before {
+    content: "";
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    top: -90px;
+    left: -90px;
+    border-radius: 50%;
+    background: rgba(56, 189, 248, 0.22);
+    filter: blur(85px);
+    animation: melayang 8s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+/* Efek cahaya lembut mengambang (orb 2) di pojok kanan bawah */
+#halaman-login::after {
+    content: "";
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    bottom: -110px;
+    right: -110px;
+    border-radius: 50%;
+    background: rgba(165, 180, 252, 0.25);
+    filter: blur(95px);
+    animation: melayang 10s ease-in-out infinite alternate-reverse;
+    pointer-events: none;
+}
+
+/* Kartu form login dengan efek kaca putih (glassmorphism) */
+#form-login {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 380px;
+    padding: 36px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+    animation: muncul 0.7s ease-out;
+}
+
+/* Heading & subjudul di dalam form login */
+#form-login h1 {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    color: #0f172a;
+    margin-bottom: 2px;
+}
+
+#form-login h1::after {
+    content: "";
+    display: block;
+    width: 72px;
+    height: 3px;
+    margin: 8px auto 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #0ea5e9, #6366f1);
+}
+
+#form-login .subjudul-login {
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #475569;
+    margin: 4px 0 10px;
+}
+
+/* Teks kredit di bawah kartu login */
+.kredit-login {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    font-size: 13px;
+    color: #475569;
+    letter-spacing: 0.3px;
+    animation: muncul 0.9s ease-out;
+}
+
+.kredit-login strong {
+    color: #0f172a;
+    font-weight: 700;
+}
+
+/* Label Username dan Password */
+#form-login label {
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 6px;
+    letter-spacing: 0.3px;
+}
+
+/* Kolom input teks dan password */
+#form-login input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    background: rgba(255, 255, 255, 0.9);
+    color: #0f172a;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+#form-login input::placeholder {
+    color: #94a3b8;
+}
+
+/* Efek saat input diklik / aktif */
+#form-login input:focus {
+    border-color: #0ea5e9;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
+}
+
+/* Tombol Masuk */
+#form-login button {
+    margin-top: 14px;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0ea5e9, #6366f1);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(14, 165, 233, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+#form-login button:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(99, 102, 241, 0.45);
+}
+
+#form-login button:active {
+    transform: translateY(0);
+}
+
+/* Teks pesan error saat login salah */
+#pesan-error {
+    min-height: 20px;
+    margin-top: 4px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #dc2626;
+}
+
+/* Animasi perpindahan warna background gradasi */
+@keyframes gradientBergerak {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Animasi gerak halus untuk bola cahaya background */
+@keyframes melayang {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    100% {
+        transform: translate(40px, 30px) scale(1.15);
+    }
+}
+
+/* Animasi masuk saat kartu login pertama kali tampil */
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Styling foto profil di halaman utama */
+#halaman-utama img {
+    display: block;
+    width: 160px;
+    height: 160px;
+    margin: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 35%;
+    border: 4px solid #ffffff;
+    box-shadow:
+        0 0 0 3px rgba(14, 165, 233, 0.35),
+        0 12px 30px rgba(15, 23, 42, 0.18);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.2s ease;
+}
+
+/* Efek zoom halus saat foto diarahkan kursor */
+#halaman-utama img:hover {
+    transform: scale(1.05);
+    box-shadow:
+        0 0 0 4px rgba(99, 102, 241, 0.45),
+        0 16px 36px rgba(15, 23, 42, 0.24);
+}
+/* Base body & halaman utama (Light Mode default) */
+body {
+    background: #f8fafc;
+    color: #0f172a;
+    transition: background 0.35s ease, color 0.35s ease;
+}
+
+#halaman-utama {
+    min-height: 100vh;
+    padding: 76px 20px 40px;
+}
+
+/* Tombol pindah Dark / Light Mode */
+#toggle-tema {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: rgba(255, 255, 255, 0.85);
+    color: #0f172a;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+    transition: background 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+#toggle-tema:hover {
+    transform: translateY(-2px);
+}
+
+/* ================= DARK MODE ================= */
+body.dark-mode {
+    background: #0f172a;
+    color: #f1f5f9;
+}
+
+body.dark-mode #toggle-tema {
+    background: rgba(15, 23, 42, 0.85);
+    color: #f8fafc;
+    border-color: rgba(148, 163, 184, 0.3);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+/* Dark Mode - Halaman Login */
+body.dark-mode #halaman-login {
+    background: linear-gradient(-45deg, #020617, #0f172a, #1e3a8a, #312e81);
+    background-size: 400% 400%;
+    animation: gradientBergerak 12s ease infinite;
+}
+
+body.dark-mode #halaman-login::before {
+    background: rgba(56, 189, 248, 0.28);
+}
+
+body.dark-mode #halaman-login::after {
+    background: rgba(129, 140, 248, 0.28);
+}
+
+body.dark-mode #form-login {
+    background: rgba(15, 23, 42, 0.65);
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode #form-login h1 {
+    color: #f8fafc;
+}
+
+body.dark-mode #form-login h1::after {
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+}
+
+body.dark-mode #form-login .subjudul-login {
+    color: #cbd5e1;
+}
+
+body.dark-mode .kredit-login {
+    color: #cbd5e1;
+}
+
+body.dark-mode .kredit-login strong {
+    color: #f8fafc;
+}
+
+body.dark-mode #form-login label {
+    color: #e2e8f0;
+}
+
+body.dark-mode #form-login input {
+    background: rgba(30, 41, 59, 0.8);
+    border-color: rgba(148, 163, 184, 0.3);
+    color: #f8fafc;
+}
+
+body.dark-mode #form-login input::placeholder {
+    color: rgba(203, 213, 225, 0.6);
+}
+
+body.dark-mode #form-login input:focus {
+    background: rgba(30, 41, 59, 0.95);
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+}
+
+body.dark-mode #pesan-error {
+    color: #fda4af;
+}
+
+/* Dark Mode - Halaman Utama */
+body.dark-mode #halaman-utama {
+    background: #0f172a;
+    color: #f1f5f9;
+}
+
+body.dark-mode #halaman-utama img {
+    border-color: #1e293b;
+    box-shadow:
+        0 0 0 3px rgba(56, 189, 248, 0.45),
+        0 12px 30px rgba(0, 0, 0, 0.55);
+}
+/* Merapikan <h1>Galuh Guytama</h1> di tengah tepat diatas foto profil */
+#halaman-utama h1 {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #0f172a;
+    margin: 0 auto 16px;
+}
+/* Garis lurus di bawah H1 */
+#halaman-utama h1::after {
+    content: "";
+    display: block;
+    width: 180px;
+    height: 3px;
+    margin: 10px auto 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #0ea5e9, #6366f1);
+}
+/* Penyesuaian warna saat Dark Mode */
+body.dark-mode #halaman-utama h1 {
+    color: #f8fafc;
+}
+body.dark-mode #halaman-utama h1::after {
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+}
+
+/* ================= MENU GARIS TIGA (HAMBURGER) ================= */
+#menu-wrapper {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 100;
+}
+
+#tombol-menu {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    transition: transform 0.2s ease, background 0.3s ease;
+}
+
+#tombol-menu:hover {
+    transform: translateY(-2px);
+}
+
+#tombol-menu span {
+    display: block;
+    width: 20px;
+    height: 2.5px;
+    border-radius: 999px;
+    background: #0f172a;
+    transition: transform 0.25s ease, opacity 0.2s ease, background 0.3s ease;
+}
+
+/* Animasi tombol garis tiga berubah jadi X saat aktif */
+#tombol-menu.aktif span:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+}
+
+#tombol-menu.aktif span:nth-child(2) {
+    opacity: 0;
+}
+
+#tombol-menu.aktif span:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
+}
+
+/* Panel dropdown menu */
+#menu-dropdown {
+    margin-top: 10px;
+    min-width: 200px;
+    padding: 8px;
+    border-radius: 14px;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.16);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+    transform-origin: top left;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+#menu-dropdown.terbuka {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+#menu-dropdown a,
+#menu-dropdown button {
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #0f172a;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+#menu-dropdown a:hover,
+#menu-dropdown button:hover {
+    background: rgba(14, 165, 233, 0.12);
+    color: #0284c7;
+}
+
+/* Sub-menu Social Media */
+#daftar-sosmed {
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    padding-left: 16px;
+}
+
+#daftar-sosmed.terbuka {
+    display: flex;
+}
+
+#daftar-sosmed a {
+    font-size: 13px;
+    font-weight: 500;
+    color: #334155;
+    padding: 7px 12px;
+}
+
+.pemisah-menu {
+    border: none;
+    border-top: 1px solid rgba(148, 163, 184, 0.3);
+    margin: 4px 0;
+}
+
+#menu-dropdown .tombol-keluar {
+    color: #dc2626;
+}
+
+#menu-dropdown .tombol-keluar:hover {
+    background: rgba(220, 38, 38, 0.12);
+    color: #b91c1c;
+}
+
+/* Dark Mode - Menu Garis Tiga */
+body.dark-mode #tombol-menu {
+    background: rgba(15, 23, 42, 0.85);
+    border-color: rgba(148, 163, 184, 0.3);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+body.dark-mode #tombol-menu span {
+    background: #f8fafc;
+}
+
+body.dark-mode #menu-dropdown {
+    background: rgba(15, 23, 42, 0.92);
+    border-color: rgba(148, 163, 184, 0.25);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+}
+
+body.dark-mode #menu-dropdown a,
+body.dark-mode #menu-dropdown button {
+    color: #e2e8f0;
+}
+
+body.dark-mode #menu-dropdown a:hover,
+body.dark-mode #menu-dropdown button:hover {
+    background: rgba(56, 189, 248, 0.16);
+    color: #38bdf8;
+}
+
+body.dark-mode #daftar-sosmed a {
+    color: #cbd5e1;
+}
+
+body.dark-mode .pemisah-menu {
+    border-top-color: rgba(148, 163, 184, 0.25);
+}
+
+body.dark-mode #menu-dropdown .tombol-keluar {
+    color: #fda4af;
+}
+
+body.dark-mode #menu-dropdown .tombol-keluar:hover {
+    background: rgba(244, 63, 94, 0.18);
+    color: #fecdd3;
+}
+
+/* ================= SECTION ABOUT ME ================= */
+#about-me {
+    max-width: 680px;
+    margin: 28px auto 0;
+    padding: 28px 32px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+    transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+#halaman-utama h2 {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: #0f172a;
+    margin-bottom: 18px;
+}
+
+/* Garis aksen kecil di bawah About Me */
+#halaman-utama h2::after {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 3px;
+    margin: 8px auto 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #0ea5e9, #6366f1);
+}
+
+#halaman-utama p {
+    font-size: 15.5px;
+    line-height: 1.75;
+    color: #334155;
+    text-align: justify;
+    margin-bottom: 14px;
+}
+
+#halaman-utama p:last-child {
+    margin-bottom: 0;
+}
+
+/* Dark Mode - About Me */
+body.dark-mode #about-me {
+    background: rgba(30, 41, 59, 0.65);
+    border-color: rgba(148, 163, 184, 0.2);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode #halaman-utama h2 {
+    color: #f8fafc;
+}
+
+body.dark-mode #halaman-utama h2::after {
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+}
+
+body.dark-mode #halaman-utama p {
+    color: #cbd5e1;
+}
+
+/* Responsif untuk layar HP */
+@media (max-width: 600px) {
+    #about-me {
+        padding: 22px 20px;
+    }
+
+    #halaman-utama p {
+        font-size: 14.5px;
+        text-align: left;
+    }
+}
+
+/* ================= SLIDER FOTO PROFIL ================= */
+#profil-slider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    margin: 24px auto 10px;
+}
+
+.tombol-slide {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: rgba(255, 255, 255, 0.85);
+    color: #0f172a;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+    transition: transform 0.2s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.tombol-slide:hover {
+    transform: scale(1.08);
+    background: linear-gradient(135deg, #0ea5e9, #6366f1);
+    color: #ffffff;
+    border-color: transparent;
+}
+
+#indikator-foto {
+    text-align: center !important;
+    font-size: 13px !important;
+    font-weight: 600;
+    color: #64748b !important;
+    margin: 0 auto 6px !important;
+    letter-spacing: 0.5px;
+}
+
+.transisi-foto {
+    opacity: 0 !important;
+}
+
+#about-me {
+    transition: opacity 0.2s ease, background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Dark Mode - Slider Foto Profil */
+body.dark-mode .tombol-slide {
+    background: rgba(15, 23, 42, 0.85);
+    color: #f8fafc;
+    border-color: rgba(148, 163, 184, 0.3);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+body.dark-mode .tombol-slide:hover {
+    background: linear-gradient(135deg, #38bdf8, #818cf8);
+    color: #0f172a;
+    border-color: transparent;
+}
+
+body.dark-mode #indikator-foto {
+    color: #94a3b8 !important;
+}
+
+@media (max-width: 600px) {
+    #profil-slider {
+        gap: 14px;
+    }
+
+    #halaman-utama img {
+        width: 135px;
+        height: 135px;
+    }
+
+    .tombol-slide {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+    }
+}
+
+/* ================= TOMBOL LANJUT KESERUAN ================= */
+#aksi-utama {
+    display: flex;
+    justify-content: center;
+    margin-top: 26px;
+}
+
+#tombol-keseruan {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #0ea5e9, #6366f1);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(14, 165, 233, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+#tombol-keseruan:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.08);
+    box-shadow: 0 14px 30px rgba(99, 102, 241, 0.45);
+}
+
+#tombol-keseruan:active {
+    transform: translateY(0);
+}
+
+/* ================= HALAMAN KESERUAN ================= */
+#halaman-keseruan {
+    min-height: 100vh;
+    padding: 76px 20px 56px;
+    background: #f8fafc;
+    color: #0f172a;
+    transition: background 0.35s ease, color 0.35s ease;
+}
+
+#tombol-kembali {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 100;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: rgba(255, 255, 255, 0.85);
+    color: #0f172a;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+    transition: background 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+#tombol-kembali:hover {
+    transform: translateY(-2px);
+}
+
+.header-keseruan {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 24px;
+}
+
+.header-keseruan h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.header-keseruan h1::after {
+    content: "";
+    display: block;
+    width: 140px;
+    height: 3px;
+    margin: 10px auto 14px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #0ea5e9, #6366f1);
+}
+
+.header-keseruan p {
+    font-size: 15px;
+    color: #475569;
+}
+
+/* Filter kategori */
+#filter-keseruan {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 auto 28px;
+    max-width: 720px;
+}
+
+.tab-filter {
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    background: rgba(255, 255, 255, 0.85);
+    color: #334155;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tab-filter:hover {
+    border-color: #0ea5e9;
+    color: #0284c7;
+}
+
+.tab-filter.aktif {
+    background: linear-gradient(135deg, #0ea5e9, #6366f1);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 6px 16px rgba(14, 165, 233, 0.3);
+}
+
+/* Grid & Kartu Keseruan */
+#grid-keseruan {
+    max-width: 860px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.kartu-keseruan {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.35s ease;
+}
+
+.kartu-keseruan:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 38px rgba(15, 23, 42, 0.14);
+}
+
+.kartu-keseruan img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.banner-kartu {
+    width: 100%;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+}
+
+.banner-nongkrong {
+    background: linear-gradient(135deg, #fde68a, #fdba74);
+}
+
+.banner-hobi {
+    background: linear-gradient(135deg, #a5f3fc, #c4b5fd);
+}
+
+.isi-kartu {
+    padding: 20px;
+}
+
+.label-kategori {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(14, 165, 233, 0.12);
+    color: #0284c7;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.isi-kartu h3 {
+    font-size: 19px;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.isi-kartu p {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: #475569;
+}
+
+/* Dark Mode - Halaman Keseruan */
+body.dark-mode #halaman-keseruan {
+    background: #0f172a;
+    color: #f1f5f9;
+}
+
+body.dark-mode #tombol-kembali {
+    background: rgba(15, 23, 42, 0.85);
+    color: #f8fafc;
+    border-color: rgba(148, 163, 184, 0.3);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+body.dark-mode .header-keseruan h1 {
+    color: #f8fafc;
+}
+
+body.dark-mode .header-keseruan h1::after {
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+}
+
+body.dark-mode .header-keseruan p {
+    color: #94a3b8;
+}
+
+body.dark-mode .tab-filter {
+    background: rgba(30, 41, 59, 0.8);
+    border-color: rgba(148, 163, 184, 0.25);
+    color: #e2e8f0;
+}
+
+body.dark-mode .tab-filter:hover {
+    border-color: #38bdf8;
+    color: #38bdf8;
+}
+
+body.dark-mode .tab-filter.aktif {
+    background: linear-gradient(135deg, #38bdf8, #818cf8);
+    color: #0f172a;
+    border-color: transparent;
+}
+
+body.dark-mode .kartu-keseruan {
+    background: rgba(30, 41, 59, 0.72);
+    border-color: rgba(148, 163, 184, 0.2);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode .label-kategori {
+    background: rgba(56, 189, 248, 0.16);
+    color: #38bdf8;
+}
+
+body.dark-mode .isi-kartu h3 {
+    color: #f8fafc;
+}
+
+body.dark-mode .isi-kartu p {
+    color: #cbd5e1;
+}
+
+/* Responsif HP untuk Halaman Keseruan */
+@media (max-width: 600px) {
+    #grid-keseruan {
+        grid-template-columns: 1fr;
+    }
+
+    .kartu-keseruan img,
+    .banner-kartu {
+        height: 190px;
+    }
+}
+/* ================= MARQUEE BERGANTI KATA ================= */
+.marquee-container {
+    max-width: 680px;
+    margin: 28px auto 0;
+    padding: 12px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+#marquee-teks {
+    display: inline-block;
+    padding-left: 100%;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #0284c7;
+    letter-spacing: 0.3px;
+    animation: jalanGanti 9s linear infinite;
+}
+
+/* Berhenti sejenak saat kursor diarahkan ke teks */
+.marquee-container:hover #marquee-teks {
+    animation-play-state: paused;
+}
+
+@keyframes jalanGanti {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+/* Dark Mode - Marquee */
+body.dark-mode .marquee-container {
+    background: rgba(30, 41, 59, 0.72);
+    border-color: rgba(148, 163, 184, 0.25);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode #marquee-teks {
+    color: #38bdf8;
+}

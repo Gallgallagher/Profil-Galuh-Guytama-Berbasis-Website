@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Bang Gallgallagher</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button id="toggle-tema" type="button" onclick="gantiTema()">⏾</button>
+    <!-- Halaman-Login -->
+    <div id="halaman-login">
+        <form id="form-login">
+            <h1>Profil Gue!</h1>
+            <p class="subjudul-login">Login dulu bro untuk mengenal gue lebih dalam &#128073;</p>
+            <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Masukan Password" required>
+            <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Masukan Password" required>
+            <button type="submit">Masuk</button>
+            <p id="pesan-error"></p>
+        </form>
+        <p class="kredit-login">Dibuat oleh <strong>Galuh Guytama</strong></p>
+    </div>
+      <div class="marquee-container">
+            <span id="marquee-teks">Support Terus Gue ya Guys</span>
+        </div>
+    <!-- Halaman-Utama -->
+     <div id="halaman-utama" style="display: none;">
+        <!-- Menu Garis Tiga (Hamburger) -->
+        <div id="menu-wrapper">
+            <button id="tombol-menu" type="button" aria-label="Menu" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav id="menu-dropdown">
+                <a href="#halaman-utama" onclick="tutupMenu()">🏠︎ Home</a>
+                <button type="button" id="tombol-sosmed" onclick="toggleSosmed()">📱 Social Media ▾</button>
+                <div id="daftar-sosmed">
+                    <a href="https://help.instagram.com/347751748650214/?helpref=uf_share" target="_blank" rel="noopener noreferrer">Instagram</a>
+                    <a href="https://www.tiktok.com/@blurofblues?_r=1&amp;_t=ZS-9CbRqWEjHux" target="_blank" rel="noopener noreferrer">TikTok</a>
+                    <a href="https://youtube.com/@galuhguytama?si=l7pmmU7mNAJhvkKW" target="_blank" rel="noopener noreferrer">YouTube</a>
+                </div>
+                <hr class="pemisah-menu">
+                <button type="button" class="tombol-keluar" onclick="logout()">➜] Keluar</button>
+            </nav>
+        </div>
+        <h1>Galuh Guytama</h1>
+        <div id="profil-slider">
+            <button type="button" class="tombol-slide" aria-label="Foto sebelumnya" onclick="gantiFoto(-1)">&#10094;</button>
+            <img id="foto-profil" src="Profil_Galuh_Guytama.jpeg" alt="Galuh Guytama">
+            <button type="button" class="tombol-slide" aria-label="Foto berikutnya" onclick="gantiFoto(1)">&#10095;</button>
+        </div>
+        <p id="indikator-foto">1 / 3</p>
+        <section id="about-me">
+            <h2 id="judul-about">ABOUT ME</h2>
+            <div id="isi-about">
+                <p>Halo! Nama gue Galuh Guytama, lahir di Jakarta Selatan pada 10 Maret 2006 (sekarang berusia 20 tahun) dan berdomisili di area Gandaria Utara, Kebayoran Baru, Jakarta Selatan. Saat ini gue sedang menempuh pendidikan S1 Teknik Informatika di Fakultas Ilmu Komputer, Universitas Pamulang (Kampus Viktor 2).</p>
+                <p>Selain kuliah, gue juga punya pengalaman kerja sebagai pramubakti di Bank Mandiri selama sekitar 1 tahun 1 bulan. Pengalaman itu ngajarin gue banyak hal soal ketelitian, komunikasi, dan tanggung jawab—bekal yang terus gue bawa sambil mendalami dunia teknologi dan informatika.</p>
+            </div>
+        </section>
+        <div id="aksi-utama">
+            <button type="button" id="tombol-keseruan" onclick="bukaKeseruan()">
+                Lihat Keseruan Gue &#8594;
+            </button>
+        </div>
+     </div>
+
+    <!-- Halaman-Keseruan -->
+     <div id="halaman-keseruan" style="display: none;">
+        <button type="button" id="tombol-kembali" onclick="kembaliKeUtama()">&#8592; Kembali</button>
+
+        <header class="header-keseruan">
+            <h1>Keseruan Gue</h1>
+            <p>Kumpulan momen nongkrong, kuliah, kerja, dan hobi gue.</p>
+        </header>
+
+        <div id="filter-keseruan">
+            <button type="button" class="tab-filter aktif" onclick="filterKeseruan('semua', this)">Semua</button>
+            <button type="button" class="tab-filter" onclick="filterKeseruan('nongkrong', this)">☕︎ Nongkrong</button>
+            <button type="button" class="tab-filter" onclick="filterKeseruan('kuliah', this)">🎓 Kuliah</button>
+            <button type="button" class="tab-filter" onclick="filterKeseruan('kerja', this)">🖳 Kerja</button>
+            <button type="button" class="tab-filter" onclick="filterKeseruan('hobi', this)">🎧🖱 Hobi</button>
+        </div>
+
+        <div id="grid-keseruan">
+            <!-- Kartu Nongkrong -->
+            <article class="kartu-keseruan" data-kategori="nongkrong">
+                <!-- Kalau sudah punya foto nongkrong, ganti div banner ini jadi <img src="Nama_Foto.jpeg" alt="Nongkrong"> -->
+                <div class="banner-kartu banner-nongkrong">☕</div>
+                <div class="isi-kartu">
+                    <span class="label-kategori">Nongkrong</span>
+                    <h3>Santai Bareng Teman</h3>
+                    <p>Momen ngopi, ngobrol santai, dan lepas penat bareng teman-teman di luar jam kuliah atau kerja.</p>
+                </div>
+            </article>
+
+            <!-- Kartu Kuliah -->
+            <article class="kartu-keseruan" data-kategori="kuliah">
+                <img src="Galuh_University.jpeg" alt="Keseruan Kuliah Galuh" style="object-position: center 48%;">
+                <div class="isi-kartu">
+                    <span class="label-kategori">Kuliah</span>
+                    <h3>S1 Teknik Informatika</h3>
+                    <p>Serunya belajar pemrograman, ngulik teknologi, dan perjalanan kuliah di Universitas Pamulang (Kampus Viktor 2).</p>
+                </div>
+            </article>
+
+            <!-- Kartu Kerja -->
+            <article class="kartu-keseruan" data-kategori="kerja">
+                <img src="Galuh_Work.jpeg" alt="Keseruan Kerja Galuh" style="object-position: center 55%;">
+                <div class="isi-kartu">
+                    <span class="label-kategori">Kerja</span>
+                    <h3>Pengalaman di Bank Mandiri</h3>
+                    <p>Kebersamaan bareng tim dan pengalaman berharga selama bekerja sebagai pramubakti di Bank Mandiri.</p>
+                </div>
+            </article>
+
+            <!-- Kartu Hobi -->
+            <article class="kartu-keseruan" data-kategori="hobi">
+                <!-- Kalau sudah punya foto hobi, ganti div banner ini jadi <img src="Nama_Foto.jpeg" alt="Hobi"> -->
+                <div class="banner-kartu banner-hobi">🎮</div>
+                <div class="isi-kartu">
+                    <span class="label-kategori">Hobi</span>
+                    <h3>Waktu Luang &amp; Hobi</h3>
+                    <p>Kegiatan favorit gue di waktu senggang buat recharge energi dan tetap produktif.</p>
+                </div>
+            </article>
+        </div>
+     </div>
+</body>
+<script src="javascript.js"></script>
+</html>
